@@ -1,0 +1,95 @@
+<div class="fullscreen">
+  <div class="card">
+    <h1>✨ Create Your Free Account</h1>
+    <p class="subtitle">🚀 Get started with smart attendance in minutes.</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+      <!-- Full Name -->
+      <div class="field">
+        <label for="name">👤 Full Name</label>
+        <input id="name" type="text" placeholder="John Doe" formControlName="name" />
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <label for="email">📧 Email</label>
+        <input id="email" type="email" placeholder="you@example.com" formControlName="email" />
+      </div>
+
+      <!-- Phone -->
+      <div class="field">
+        <label for="phone">📱 Phone</label>
+        <input
+          id="phone"
+          type="tel"
+          inputmode="numeric"
+          maxlength="10"
+          placeholder="9876543210"
+          formControlName="phone"
+          (keypress)="allowOnlyNumbers($event)"
+        />
+      </div>
+
+      <!-- Organization -->
+      <div class="field">
+        <label for="org">🏢 Organization</label>
+        <input id="org" type="text" placeholder="School/Company name" formControlName="organization" />
+      </div>
+
+      <!-- Role -->
+      <div class="field">
+        <label for="role">🎭 Role</label>
+        <select id="role" formControlName="role">
+          <option value="" disabled selected>Select role</option>
+          <option value="Admin">👑 Admin</option>
+          <option value="Teacher">📚 Teacher</option>
+          <option value="Employee">💼 Employee</option>
+        </select>
+      </div>
+
+    <!-- Password -->
+<div class="field password-field">
+  <label for="password">🔑 Password</label>
+  <div class="input-wrapper">
+    <input
+      id="password"
+      [type]="showPassword ? 'text' : 'password'"
+      placeholder="••••••••"
+      formControlName="password"
+    />
+    <span class="toggle" (click)="togglePassword('password')">
+      {{ showPassword ? '🙈' : '👁️' }} Show
+    </span>
+  </div>
+</div>
+
+<!-- Confirm Password -->
+<div class="field password-field">
+  <label for="confirmPassword">✅ Confirm Password</label>
+  <div class="input-wrapper">
+    <input
+      id="confirmPassword"
+      [type]="showConfirmPassword ? 'text' : 'password'"
+      placeholder="••••••••"
+      formControlName="confirmPassword"
+    />
+    <span class="toggle" (click)="togglePassword('confirm')">
+      {{ showConfirmPassword ? '🙈' : '👁️' }} Show
+    </span>
+  </div>
+
+  <!-- 🔴 Error for password mismatch -->
+  <div class="error" *ngIf="submitted && passwordMismatch">
+    ❌ Passwords do not match.
+  </div>
+</div>
+
+
+
+
+      <!-- Submit -->
+      <button type="submit">🚀 Create Account</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<div class="user-card">
+  <h2>{{ user.name }}</h2>
+  <p><b>Email:</b> {{ user.email }}</p>
+  <p><b>Phone:</b> {{ user.phoneNumber }}</p>
+  <p><b>IP Address:</b> {{ user.ip }}</p>
+  <p><b>Device:</b> {{ user.deviceName }}</p>
+  <p><b>Location:</b> {{ user.location }}</p>
+
+  <!-- Google Maps Link -->
+  <p *ngIf="user.mapUrl">
+    <a [href]="user.mapUrl" target="_blank">📍 Open in Google Maps</a>
+  </p>
+</div>
